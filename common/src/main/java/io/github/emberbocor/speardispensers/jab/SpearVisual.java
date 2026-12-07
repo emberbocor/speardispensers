@@ -24,14 +24,14 @@ public final class SpearVisual {
     private static final int BACK_START = OUT_START + OUT_TICKS + 1;
     private static final int BACK_TICKS = 3;
     private static final int LIFETIME = BACK_START + BACK_TICKS + 1;
-    // The flat item model's tip points to +X +Y; half its diagonal is about 0.707 blocks.
-    private static final float HALF_LENGTH = 0.707F;
-    private static final float WIDTH = 1.25F;
-    private static final float RETRACTED_LENGTH = 0.05F;
-    private static final float EXTENDED_LENGTH = 1.25F;
-    // Distances of the tip from the dispenser center.
-    private static final float RETRACTED_TIP = 0.5F;
-    private static final float EXTENDED_TIP = 1.75F;
+    // The flat item model's tip points to +X +Y; its diagonal is about 1.414 blocks before scaling.
+    private static final float SCALE = 0.68F;
+    private static final float HALF_LENGTH = 0.707F * SCALE;
+    // Distances of the tip from the dispenser center; the back end stays inside the dispenser at both.
+    private static final float RETRACTED_TIP = 0.48F;
+    private static final float EXTENDED_TIP = 1.44F;
+    // The mouth on a dispenser's side face sits two pixels below the block center.
+    private static final float SIDE_MOUTH_DROP = 0.125F;
 
     private SpearVisual() {
     }
@@ -43,10 +43,13 @@ public final class SpearVisual {
         level.addFreshEntity(spear);
     }
 
-    private static Transformation transformation(Direction facing, float length, float tip) {
+    private static Transformation transformation(Direction facing, float tip) {
         Vector3f translation = new Vector3f(facing.getStepX(), facing.getStepY(), facing.getStepZ())
-                .mul(tip - length * HALF_LENGTH - 1.0F);
-        return new Transformation(translation, rotation(facing), new Vector3f(length, WIDTH, WIDTH),
+                .mul(tip - HALF_LENGTH - 1.0F);
+        if (facing.getAxis().isHorizontal()) {
+            translation.y -= SIDE_MOUTH_DROP;
+        }
+        return new Transformation(translation, rotation(facing), new Vector3f(SCALE),
                 new Quaternionf().rotationZ((float) (-Math.PI / 4)));
     }
 
@@ -72,7 +75,7 @@ public final class SpearVisual {
             this.facing = facing;
             ((ItemDisplayInvoker) (Object) this).speardispensers$setItemStack(stack);
             ((ItemDisplayInvoker) (Object) this).speardispensers$setItemTransform(ItemDisplayContext.FIXED);
-            ((DisplayInvoker) (Object) this).speardispensers$setTransformation(transformation(facing, RETRACTED_LENGTH, RETRACTED_TIP));
+            ((DisplayInvoker) (Object) this).speardispensers$setTransformation(transformation(facing, RETRACTED_TIP));
         }
 
         @Override
@@ -80,17 +83,17 @@ public final class SpearVisual {
             super.tick();
             age++;
             if (age == OUT_START) {
-                move(EXTENDED_LENGTH, EXTENDED_TIP, OUT_TICKS);
+                move(EXTENDED_TIP, OUT_TICKS);
             } else if (age == BACK_START) {
-                move(RETRACTED_LENGTH, RETRACTED_TIP, BACK_TICKS);
+                move(RETRACTED_TIP, BACK_TICKS);
             } else if (age >= LIFETIME) {
                 discard();
             }
         }
 
-        private void move(float length, float tip, int ticks) {
+        private void move(float tip, int ticks) {
             DisplayInvoker display = (DisplayInvoker) (Object) this;
-            display.speardispensers$setTransformation(transformation(facing, length, tip));
+            display.speardispensers$setTransformation(transformation(facing, tip));
             display.speardispensers$setTransformationInterpolationDuration(ticks);
             display.speardispensers$setTransformationInterpolationDelay(0);
         }
