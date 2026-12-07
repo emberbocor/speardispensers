@@ -47,12 +47,12 @@ What stays vanilla:
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 1.21.11 | 1.21.11 | 1.21.11 |
-| Java | 21 | 21 | 21 |
-| Loader | NeoForge 21.11.42 or newer | Forge 61.0.1 or newer | Fabric Loader 0.17.3 or newer |
-| Jar | `speardispensers-neoforge-1.21.11-<version>.jar` | `speardispensers-forge-1.21.11-<version>.jar` | `speardispensers-fabric-1.21.11-<version>.jar` |
+| Minecraft | 26.1–26.1.2 | 26.1–26.1.2 | 26.1–26.1.2 |
+| Java | 25 | 25 | 25 |
+| Loader | NeoForge 26.1.0.1-beta or newer for your Minecraft version | Forge 62.0.0 (26.1), 63.0.0 (26.1.1) or 64.0.0 (26.1.2) or newer for that Minecraft version | Fabric Loader 0.18.4 or newer |
+| Jar | `speardispensers-neoforge-26.1-26.1.2-<version>.jar` | `speardispensers-forge-26.1-26.1.2-<version>.jar` | `speardispensers-fabric-26.1-26.1.2-<version>.jar` |
 
-On Minecraft 1.21.11, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your game's loader.
+On Minecraft 26.1–26.1.2, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your game's loader.
 
 The Fabric version does not need Fabric API.
 
@@ -68,21 +68,21 @@ In singleplayer, install it in your own game; the built-in server runs it.
 
 ## Compatibility
 
-- Targets Minecraft 1.21.11. Use one matching loader jar at a time.
+- Targets Minecraft 26.1–26.1.2. Use one matching loader jar at a time.
 - **Placing Dispensers, Cauldron Dispenser and Ranching Dispensers:** a spear is not a block, a bucket, a bottle or animal food, so each mod handles only its own items and all of them work side by side. The mods do not depend on each other.
 - Mods that give spears their own dispenser behavior: the jab only replaces the plain vanilla dispenser behavior, so such a behavior takes over completely.
 
 ## Building from source
 
-Use JDK 21 and the included Gradle wrapper:
+Use JDK 25 and the included Gradle wrapper:
 
 ```
 ./gradlew build
 ```
 
-Release jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`. Use Fabric's remapped jar from `fabric/build/libs/`; development jars are not release artifacts.
+Release jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`. Use Fabric's ordinary jar from `fabric/build/libs/`; development jars are not release artifacts.
 
-Development profiles use `runs/1.21.11/neoforge` for both NeoForge sides, and separate `runs/1.21.11/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
+Development profiles use `runs/26.1/neoforge` for both NeoForge sides, and separate `runs/26.1/forge-client`, `forge-server`, `fabric-client` and `fabric-server` directories. These directories are ignored by Git.
 
 ## License
 
