@@ -34,7 +34,7 @@ public final class SpearFakePlayer extends ServerPlayer {
     private SpearFakePlayer(ServerLevel level) {
         super(level.getServer(), level, PROFILE, ClientInformation.createDefault());
         new FakeListener(level.getServer(), this);
-        setInvulnerable(true);
+        setPermanentlyInvulnerable(true);
         ((ServerPlayerGameModeInvoker) gameMode).speardispensers$setGameModeForPlayer(GameType.SURVIVAL, null);
     }
 
