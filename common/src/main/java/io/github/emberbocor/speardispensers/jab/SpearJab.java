@@ -86,7 +86,7 @@ public final class SpearJab {
         player.setItemSlot(EquipmentSlot.MAINHAND, stack);
         accessor.speardispensers$detectEquipmentUpdates();
         accessor.speardispensers$setAttackStrengthTicker((int) Math.ceil(player.getCurrentItemAttackStrengthDelay()));
-        player.getAdvancements().stopListening();
+        player.getAdvancements().clearTriggers();
         // Vanilla knockback is horizontal along the attacker's yaw, so up and down jabs push nothing sideways.
         boolean hit = player.stabAttack(EquipmentSlot.MAINHAND, target, (float) player.getAttributeValue(Attributes.ATTACK_DAMAGE),
                 true, weapon.dealsKnockback() && facing.getAxis().isHorizontal(), weapon.dismounts());

@@ -11,7 +11,7 @@ import com.mojang.authlib.GameProfile;
 
 import io.github.emberbocor.speardispensers.mixin.ServerPlayerGameModeInvoker;
 import io.netty.channel.ChannelFutureListener;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;

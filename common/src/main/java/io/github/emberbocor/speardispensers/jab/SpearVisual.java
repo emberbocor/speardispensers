@@ -11,7 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Display;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -71,7 +71,7 @@ public final class SpearVisual {
         private int age;
 
         Spear(ServerLevel level, Direction facing, ItemStack stack) {
-            super(EntityType.ITEM_DISPLAY, level);
+            super(EntityTypes.ITEM_DISPLAY, level);
             this.facing = facing;
             ((ItemDisplayInvoker) (Object) this).speardispensers$setItemStack(stack);
             ((ItemDisplayInvoker) (Object) this).speardispensers$setItemTransform(ItemDisplayContext.FIXED);
