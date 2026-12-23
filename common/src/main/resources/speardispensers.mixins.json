@@ -4,8 +4,7 @@
   "package": "io.github.emberbocor.speardispensers.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "DefaultDispenseItemBehaviorMixin",
-    "DispenserBlockAccessor",
+    "DispenserBlockMixin",
     "DisplayInvoker",
     "ExperienceOrbAccessor",
     "ExperienceOrbMixin",

@@ -1,18 +1,19 @@
 package io.github.emberbocor.speardispensers.jab;
 
 import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 
 import org.jetbrains.annotations.Nullable;
 
-import io.github.emberbocor.speardispensers.mixin.DispenserBlockAccessor;
 import io.github.emberbocor.speardispensers.mixin.LivingEntityAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.ItemTags;
@@ -34,10 +35,11 @@ public final class SpearJab {
     private SpearJab() {
     }
 
-    /** Jabs with a spear from a dispenser's plain default behavior; the spear stays in the dispenser. */
-    public static boolean jab(BlockSource source, ItemStack stack, DefaultDispenseItemBehavior behavior) {
-        if (!source.state().is(Blocks.DISPENSER) || behavior != DispenserBlockAccessor.speardispensers$getDefaultBehavior()
-                || !stack.is(ItemTags.SPEARS)) {
+    /** Jabs with a spear that has the vanilla default dispense behavior; the spear stays in the dispenser. */
+    public static boolean jab(BlockSource source, ItemStack stack) {
+        Holder<List<DispenseBehavior>> behaviors = stack.get(DataComponents.DISPENSE_BEHAVIOR);
+        if (!source.state().is(Blocks.DISPENSER) || !stack.is(ItemTags.SPEARS) || behaviors == null
+                || !behaviors.is(DispenseBehaviorIds.DEFAULT)) {
             return false;
         }
         ServerLevel level = source.level();
